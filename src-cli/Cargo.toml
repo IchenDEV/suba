@@ -1,0 +1,18 @@
+[package]
+name = "suba-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "suba"
+path = "src/main.rs"
+
+[dependencies]
+suba-core = { path = "../crates/suba-core" }
+clap = { version = "4", features = ["derive"] }
+comfy-table = "7"
+colored = "3"
+indicatif = "0.17"
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+rusqlite = { version = "0.32", features = ["bundled"] }

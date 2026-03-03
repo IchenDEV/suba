@@ -1,0 +1,26 @@
+[package]
+name = "suba-tauri"
+version.workspace = true
+edition.workspace = true
+description = "Suba - Subscription Manager"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+suba-core = { path = "../crates/suba-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-log = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-positioner = "2"
+tokio = { version = "1", features = ["full"] }
